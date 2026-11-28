@@ -12,7 +12,9 @@ import {
   Check,
   ExternalLink,
   Lock,
-  X
+  X,
+  Sun,
+  Moon
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
@@ -22,10 +24,13 @@ export default function CommandPalette({
   onRelockVault,
   onCopyEmail,
   emailCopied,
+  theme = 'dark',
+  onToggleTheme,
 }) {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef(null);
+  const isLight = theme === 'light';
 
   useEffect(() => {
     if (isOpen) {
@@ -38,10 +43,26 @@ export default function CommandPalette({
   // List of actionable vault commands
   const commands = [
     {
+      id: 'act-toggle-theme',
+      title: isLight
+        ? 'Switch Theme // Obsidian Vault (Dark Mode)'
+        : 'Switch Theme // Alabaster Cream (Light Mode)',
+      category: 'System',
+      icon: isLight ? (
+        <Moon className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
+      ) : (
+        <Sun className="w-4 h-4 text-amber-400" />
+      ),
+      action: () => {
+        if (onToggleTheme) onToggleTheme();
+        onClose();
+      },
+    },
+    {
       id: 'sec-hero',
       title: 'Identity Dossier // Bio & Status',
       category: 'Navigation',
-      icon: <Terminal className="w-4 h-4 text-cyan-400" />,
+      icon: <Terminal className="w-4 h-4 text-theme-accent" />,
       action: () => {
         document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth' });
         onClose();
@@ -51,7 +72,7 @@ export default function CommandPalette({
       id: 'sec-projects',
       title: 'Vault Files // Classified Projects (6 Files)',
       category: 'Navigation',
-      icon: <FolderOpen className="w-4 h-4 text-cyan-400" />,
+      icon: <FolderOpen className="w-4 h-4 text-theme-accent" />,
       action: () => {
         document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
         onClose();
@@ -61,7 +82,7 @@ export default function CommandPalette({
       id: 'sec-experience',
       title: 'Credentials & Clubs // WorldQuant, ICPC, SIH',
       category: 'Navigation',
-      icon: <Award className="w-4 h-4 text-emerald-400" />,
+      icon: <Award className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />,
       action: () => {
         document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' });
         onClose();
@@ -71,7 +92,7 @@ export default function CommandPalette({
       id: 'sec-skills',
       title: 'Skills Matrix // Languages, Frontend, Tools',
       category: 'Navigation',
-      icon: <Layers className="w-4 h-4 text-cyan-400" />,
+      icon: <Layers className="w-4 h-4 text-theme-accent" />,
       action: () => {
         document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' });
         onClose();
@@ -81,7 +102,7 @@ export default function CommandPalette({
       id: 'sec-education',
       title: 'Education Timeline // Newton School of Technology',
       category: 'Navigation',
-      icon: <GraduationCap className="w-4 h-4 text-purple-400" />,
+      icon: <GraduationCap className="w-4 h-4 text-purple-600 dark:text-purple-400" />,
       action: () => {
         document.getElementById('education')?.scrollIntoView({ behavior: 'smooth' });
         onClose();
@@ -91,7 +112,11 @@ export default function CommandPalette({
       id: 'act-copy-email',
       title: `Copy Email // ${PROFILE.email}`,
       category: 'Contact',
-      icon: emailCopied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4 text-zinc-300" />,
+      icon: emailCopied ? (
+        <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+      ) : (
+        <Copy className="w-4 h-4 text-theme-secondary" />
+      ),
       action: () => {
         onCopyEmail();
         onClose();
@@ -101,7 +126,7 @@ export default function CommandPalette({
       id: 'ext-github',
       title: 'Launch GitHub Profile // Aadirajp',
       category: 'External Link',
-      icon: <ExternalLink className="w-4 h-4 text-zinc-400" />,
+      icon: <ExternalLink className="w-4 h-4 text-theme-secondary" />,
       action: () => {
         window.open(PROFILE.github, '_blank', 'noopener,noreferrer');
         onClose();
@@ -111,7 +136,7 @@ export default function CommandPalette({
       id: 'ext-codeforces',
       title: 'Launch Codeforces // Aditya_patil08',
       category: 'External Link',
-      icon: <ExternalLink className="w-4 h-4 text-amber-400" />,
+      icon: <ExternalLink className="w-4 h-4 text-amber-500 dark:text-amber-400" />,
       action: () => {
         window.open(PROFILE.codeforces, '_blank', 'noopener,noreferrer');
         onClose();
@@ -121,7 +146,7 @@ export default function CommandPalette({
       id: 'ext-linkedin',
       title: 'Launch LinkedIn Profile // Aditya Patil',
       category: 'External Link',
-      icon: <ExternalLink className="w-4 h-4 text-blue-400" />,
+      icon: <ExternalLink className="w-4 h-4 text-blue-500 dark:text-blue-400" />,
       action: () => {
         window.open(PROFILE.linkedin, '_blank', 'noopener,noreferrer');
         onClose();
@@ -131,7 +156,7 @@ export default function CommandPalette({
       id: 'act-relock',
       title: 'Lock Vault // Replay Opening Blast Door Sequence',
       category: 'Security',
-      icon: <Lock className="w-4 h-4 text-amber-400" />,
+      icon: <Lock className="w-4 h-4 text-amber-500 dark:text-amber-400" />,
       action: () => {
         onClose();
         setTimeout(onRelockVault, 100);
@@ -171,7 +196,7 @@ export default function CommandPalette({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
           />
 
           {/* Palette Modal Box */}
@@ -180,11 +205,11 @@ export default function CommandPalette({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: -20 }}
             transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-            className="relative w-full max-w-xl bg-[#111216] border border-white/15 rounded-xl shadow-2xl overflow-hidden z-10"
+            className="relative w-full max-w-xl bg-theme-surface border border-theme-border rounded-xl shadow-2xl overflow-hidden z-10 transition-colors duration-300"
           >
             {/* Search Input Bar */}
-            <div className="flex items-center px-4 py-3.5 border-b border-white/10 gap-3">
-              <Search className="w-5 h-5 text-cyan-400 shrink-0" />
+            <div className="flex items-center px-4 py-3.5 border-b border-theme-border gap-3">
+              <Search className="w-5 h-5 text-theme-accent shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
@@ -194,13 +219,13 @@ export default function CommandPalette({
                   setSelectedIndex(0);
                 }}
                 onKeyDown={handleKeyDown}
-                placeholder="Type a command, section name, or link..."
-                className="w-full bg-transparent text-sm font-mono text-zinc-100 placeholder-zinc-500 focus:outline-none"
+                placeholder="Type a command, theme switch, section, or link..."
+                className="w-full bg-transparent text-sm font-mono text-theme-primary placeholder-theme-muted focus:outline-none"
               />
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1 rounded text-zinc-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
+                className="p-1 rounded text-theme-secondary hover:text-theme-primary hover:bg-theme-surface-subtle transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -209,7 +234,7 @@ export default function CommandPalette({
             {/* Results List */}
             <div className="max-h-80 overflow-y-auto p-2 space-y-1">
               {filtered.length === 0 ? (
-                <div className="py-8 text-center text-xs font-mono text-zinc-500">
+                <div className="py-8 text-center text-xs font-mono text-theme-muted">
                   NO MATCHING VAULT MODULES FOUND
                 </div>
               ) : (
@@ -221,15 +246,15 @@ export default function CommandPalette({
                     onMouseEnter={() => setSelectedIndex(idx)}
                     className={`w-full text-left px-3 py-2.5 rounded-lg flex items-center justify-between text-xs font-mono transition-all cursor-pointer ${
                       selectedIndex === idx
-                        ? 'bg-cyan-500/10 text-cyan-300 border border-cyan-500/30'
-                        : 'text-zinc-300 hover:bg-white/5 border border-transparent'
+                        ? 'bg-theme-accent/10 text-theme-primary border border-theme-accent/40'
+                        : 'text-theme-secondary hover:bg-theme-surface-subtle border border-transparent'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       {item.icon}
-                      <span className="font-medium">{item.title}</span>
+                      <span className="font-medium text-theme-primary">{item.title}</span>
                     </div>
-                    <span className="text-[10px] text-zinc-500 uppercase tracking-wider">
+                    <span className="text-[10px] text-theme-muted uppercase tracking-wider">
                       {item.category}
                     </span>
                   </button>
@@ -238,13 +263,13 @@ export default function CommandPalette({
             </div>
 
             {/* Footer Quick Keys */}
-            <div className="px-4 py-2 bg-[#09090B] border-t border-white/5 flex items-center justify-between text-[10px] font-mono text-zinc-500">
+            <div className="px-4 py-2 bg-theme-card-subtle border-t border-theme-border flex items-center justify-between text-[10px] font-mono text-theme-muted">
               <div className="flex items-center gap-3">
                 <span>↑↓ navigate</span>
                 <span>↵ select</span>
                 <span>esc close</span>
               </div>
-              <span className="text-cyan-400">CLEARANCE // VERIFIED</span>
+              <span className="text-theme-accent font-semibold">CLEARANCE // VERIFIED</span>
             </div>
           </motion.div>
         </div>

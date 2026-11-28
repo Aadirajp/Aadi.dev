@@ -8,6 +8,23 @@ export default {
   theme: {
     extend: {
       colors: {
+        theme: {
+          bg: 'var(--vault-bg)',
+          surface: 'var(--vault-surface)',
+          'surface-subtle': 'var(--vault-surface-subtle)',
+          card: 'var(--vault-card)',
+          'card-subtle': 'var(--vault-card-subtle)',
+          border: 'var(--vault-border)',
+          'border-subtle': 'var(--vault-border-subtle)',
+          'border-bright': 'var(--vault-border-bright)',
+          primary: 'var(--vault-text-primary)',
+          secondary: 'var(--vault-text-secondary)',
+          muted: 'var(--vault-text-muted)',
+          accent: 'var(--vault-accent)',
+          'accent-hover': 'var(--vault-accent-hover)',
+          'accent-text': 'var(--vault-accent-text)',
+          emerald: 'var(--vault-emerald)',
+        },
         obsidian: {
           950: '#050507',
           900: '#09090B',
@@ -33,6 +50,7 @@ export default {
         'vault-glow': '0 0 25px -5px rgba(6, 182, 212, 0.15)',
         'vault-emerald': '0 0 25px -5px rgba(16, 185, 129, 0.15)',
         'obsidian-lg': '0 20px 40px -15px rgba(0, 0, 0, 0.8)',
+        'cream-card': '0 8px 30px rgba(24, 24, 27, 0.04)',
       },
       animation: {
         'pulse-subtle': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',

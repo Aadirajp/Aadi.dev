@@ -5,27 +5,85 @@
 @layer base {
   :root {
     color-scheme: dark;
+    --vault-bg: #09090B;
+    --vault-surface: #111216;
+    --vault-surface-subtle: #0D0E12;
+    --vault-card: #111216;
+    --vault-card-subtle: #09090B;
+    --vault-border: rgba(255, 255, 255, 0.10);
+    --vault-border-subtle: rgba(255, 255, 255, 0.05);
+    --vault-border-bright: rgba(255, 255, 255, 0.20);
+    --vault-text-primary: #F4F4F5;
+    --vault-text-secondary: #A1A1AA;
+    --vault-text-muted: #71717A;
+    --vault-accent: #06B6D4;
+    --vault-accent-glow: rgba(6, 182, 212, 0.25);
+    --vault-accent-hover: #22D3EE;
+    --vault-accent-text: #000000;
+    --vault-emerald: #10B981;
+    --vault-emerald-glow: rgba(16, 185, 129, 0.25);
+    --vault-grid-line: rgba(255, 255, 255, 0.03);
+    --vault-dots: rgba(255, 255, 255, 0.06);
+    --vault-glass: rgba(17, 18, 22, 0.88);
+    --vault-glass-border: rgba(255, 255, 255, 0.12);
+    --vault-card-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8);
+    --vault-scrollbar-track: #09090B;
+    --vault-scrollbar-thumb: #27272A;
+    --vault-scrollbar-thumb-hover: #3F3F46;
+    --vault-reticle: rgba(6, 182, 212, 0.5);
+  }
+
+  html[data-theme="light"],
+  html.light {
+    color-scheme: light;
+    --vault-bg: #FBF9F5;
+    --vault-surface: #F4F0E8;
+    --vault-surface-subtle: #ECE6DA;
+    --vault-card: #F4F0E8;
+    --vault-card-subtle: #EDE7DC;
+    --vault-border: #E5DFD5;
+    --vault-border-subtle: #EAE5DC;
+    --vault-border-bright: #D8D0C5;
+    --vault-text-primary: #18181B;
+    --vault-text-secondary: #57534E;
+    --vault-text-muted: #78716C;
+    --vault-accent: #0E7490;
+    --vault-accent-glow: rgba(14, 116, 144, 0.18);
+    --vault-accent-hover: #155E75;
+    --vault-accent-text: #FFFFFF;
+    --vault-emerald: #059669;
+    --vault-emerald-glow: rgba(5, 150, 105, 0.2);
+    --vault-grid-line: rgba(24, 24, 27, 0.04);
+    --vault-dots: rgba(24, 24, 27, 0.06);
+    --vault-glass: rgba(251, 249, 245, 0.92);
+    --vault-glass-border: #E5DFD5;
+    --vault-card-shadow: 0 8px 30px rgba(24, 24, 27, 0.04);
+    --vault-scrollbar-track: #FBF9F5;
+    --vault-scrollbar-thumb: #D8D0C5;
+    --vault-scrollbar-thumb-hover: #A8A29E;
+    --vault-reticle: #0E7490;
   }
 
   body {
-    background-color: #09090B;
-    color: #F4F4F5;
+    background-color: var(--vault-bg);
+    color: var(--vault-text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
-  /* Obsidian subtle custom scrollbar */
+  /* Custom subtle scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #09090B;
+    background: var(--vault-scrollbar-track);
   }
   ::-webkit-scrollbar-thumb {
-    background: #27272A;
+    background: var(--vault-scrollbar-thumb);
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #3F3F46;
+    background: var(--vault-scrollbar-thumb-hover);
   }
 }
 
@@ -33,13 +91,13 @@
 .machined-grid {
   background-size: 32px 32px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, var(--vault-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--vault-grid-line) 1px, transparent 1px);
 }
 
 .machined-dots {
   background-size: 24px 24px;
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-image: radial-gradient(circle, var(--vault-dots) 1px, transparent 1px);
 }
 
 /* Tabular nums for telemetry counters */
@@ -58,7 +116,7 @@
   position: absolute;
   width: 8px;
   height: 8px;
-  border-color: rgba(6, 182, 212, 0.5);
+  border-color: var(--vault-reticle);
   pointer-events: none;
 }
 .corner-reticle::before {

@@ -14,8 +14,9 @@ import {
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
-export default function HeroDossier({ onOpenProjects }) {
+export default function HeroDossier({ onOpenProjects, theme = 'dark' }) {
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
+  const isLight = theme === 'light';
 
   const handleMouseMove = (e) => {
     const card = e.currentTarget;
@@ -37,20 +38,24 @@ export default function HeroDossier({ onOpenProjects }) {
     <section id="hero" className="relative pt-24 pb-16 sm:pt-32 sm:pb-24 overflow-hidden">
       
       {/* Background ambient lighting */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-cyan-500/5 blur-[120px] rounded-full pointer-events-none" />
+      <div
+        className={`absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 blur-[120px] rounded-full pointer-events-none transition-colors duration-500 ${
+          isLight ? 'bg-cyan-700/5' : 'bg-cyan-500/5'
+        }`}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Top Dossier Header Metadata */}
-        <div className="flex flex-wrap items-center justify-between border-b border-white/10 pb-4 mb-8 sm:mb-12 text-xs font-mono text-zinc-400 gap-3">
+        <div className="flex flex-wrap items-center justify-between border-b border-theme-border pb-4 mb-8 sm:mb-12 text-xs font-mono text-theme-secondary gap-3">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.8)] animate-pulse" />
-            <span className="text-zinc-200 font-semibold">{PROFILE.status}</span>
+            <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)] animate-pulse" />
+            <span className="text-theme-primary font-semibold">{PROFILE.status}</span>
           </div>
           <div className="flex items-center gap-4">
             <span>LOCATION: {PROFILE.location}</span>
-            <span className="text-white/20">|</span>
-            <span className="text-cyan-400">{PROFILE.agentId}</span>
+            <span className="text-theme-border-bright">|</span>
+            <span className="text-theme-accent font-semibold">{PROFILE.agentId}</span>
           </div>
         </div>
 
@@ -61,23 +66,23 @@ export default function HeroDossier({ onOpenProjects }) {
           <div className="lg:col-span-7 space-y-6">
             
             {/* Classification Eyebrow */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-cyan-300">
-              <Terminal className="w-3.5 h-3.5 text-cyan-400" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-theme-surface border border-theme-border text-xs font-mono text-theme-accent">
+              <Terminal className="w-3.5 h-3.5 text-theme-accent" />
               <span>CLASSIFIED PERSONNEL DOSSIER</span>
             </div>
 
             {/* Name & Title */}
             <div>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white font-sans">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-theme-primary font-sans">
                 {PROFILE.name}
               </h1>
-              <p className="mt-2 text-lg sm:text-xl font-mono text-cyan-400 font-medium">
+              <p className="mt-2 text-lg sm:text-xl font-mono text-theme-accent font-medium">
                 {PROFILE.role}
               </p>
             </div>
 
             {/* Bio Paragraph */}
-            <p className="text-zinc-300 leading-relaxed text-base sm:text-lg font-sans max-w-2xl">
+            <p className="text-theme-secondary leading-relaxed text-base sm:text-lg font-sans max-w-2xl">
               {PROFILE.bio}
             </p>
 
@@ -86,7 +91,7 @@ export default function HeroDossier({ onOpenProjects }) {
               <button
                 type="button"
                 onClick={onOpenProjects}
-                className="px-5 py-3 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-black font-mono font-semibold text-xs tracking-wider uppercase transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:shadow-[0_0_30px_rgba(6,182,212,0.5)] active:scale-95 flex items-center gap-2 cursor-pointer"
+                className="px-5 py-3 rounded-lg bg-cyan-500 hover:bg-cyan-400 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-black font-mono font-semibold text-xs tracking-wider uppercase transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:shadow-[0_0_30px_rgba(6,182,212,0.5)] active:scale-95 flex items-center gap-2 cursor-pointer"
               >
                 <FolderOpen className="w-4 h-4 text-black" />
                 <span>OPEN VAULT FILES</span>
@@ -96,9 +101,9 @@ export default function HeroDossier({ onOpenProjects }) {
                 href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-3 rounded-lg bg-[#111216] hover:bg-[#181A22] border border-white/15 hover:border-white/30 text-white font-mono text-xs font-medium tracking-wide transition-all flex items-center gap-2 cursor-pointer"
+                className="px-4 py-3 rounded-lg bg-theme-surface hover:bg-theme-surface-subtle border border-theme-border hover:border-theme-border-bright text-theme-primary font-mono text-xs font-medium tracking-wide transition-all flex items-center gap-2 cursor-pointer shadow-sm"
               >
-                <Github className="w-4 h-4 text-zinc-300" />
+                <Github className="w-4 h-4 text-theme-secondary" />
                 <span>GITHUB</span>
               </a>
 
@@ -106,9 +111,9 @@ export default function HeroDossier({ onOpenProjects }) {
                 href={PROFILE.codeforces}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-3 rounded-lg bg-[#111216] hover:bg-[#181A22] border border-white/15 hover:border-amber-400/40 text-white font-mono text-xs font-medium tracking-wide transition-all flex items-center gap-2 cursor-pointer"
+                className="px-4 py-3 rounded-lg bg-theme-surface hover:bg-theme-surface-subtle border border-theme-border hover:border-amber-500/40 text-theme-primary font-mono text-xs font-medium tracking-wide transition-all flex items-center gap-2 cursor-pointer shadow-sm"
               >
-                <Code2 className="w-4 h-4 text-amber-400" />
+                <Code2 className="w-4 h-4 text-amber-500 dark:text-amber-400" />
                 <span>CODEFORCES</span>
               </a>
 
@@ -116,26 +121,26 @@ export default function HeroDossier({ onOpenProjects }) {
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-3 rounded-lg bg-[#111216] hover:bg-[#181A22] border border-white/15 hover:border-blue-400/40 text-white font-mono text-xs font-medium tracking-wide transition-all flex items-center gap-2 cursor-pointer"
+                className="px-4 py-3 rounded-lg bg-theme-surface hover:bg-theme-surface-subtle border border-theme-border hover:border-blue-500/40 text-theme-primary font-mono text-xs font-medium tracking-wide transition-all flex items-center gap-2 cursor-pointer shadow-sm"
               >
-                <Linkedin className="w-4 h-4 text-blue-400" />
+                <Linkedin className="w-4 h-4 text-blue-500 dark:text-blue-400" />
                 <span>LINKEDIN</span>
               </a>
             </div>
 
             {/* Key Quick Facts Pill Array */}
-            <div className="pt-4 grid grid-cols-2 sm:grid-cols-3 gap-3 border-t border-white/10 text-xs font-mono">
-              <div className="p-2.5 rounded bg-[#111216] border border-white/5">
-                <div className="text-zinc-500 text-[10px]">AFFILIATION</div>
-                <div className="text-zinc-200 font-semibold truncate">NST ADYPU</div>
+            <div className="pt-4 grid grid-cols-2 sm:grid-cols-3 gap-3 border-t border-theme-border text-xs font-mono">
+              <div className="p-2.5 rounded bg-theme-surface border border-theme-border-subtle shadow-sm">
+                <div className="text-theme-muted text-[10px]">AFFILIATION</div>
+                <div className="text-theme-primary font-semibold truncate">NST ADYPU</div>
               </div>
-              <div className="p-2.5 rounded bg-[#111216] border border-white/5">
-                <div className="text-zinc-500 text-[10px]">QUANT RESEARCH</div>
-                <div className="text-zinc-200 font-semibold truncate">WorldQuant BRAIN</div>
+              <div className="p-2.5 rounded bg-theme-surface border border-theme-border-subtle shadow-sm">
+                <div className="text-theme-muted text-[10px]">QUANT RESEARCH</div>
+                <div className="text-theme-primary font-semibold truncate">WorldQuant BRAIN</div>
               </div>
-              <div className="p-2.5 rounded bg-[#111216] border border-white/5">
-                <div className="text-zinc-500 text-[10px]">CONTEST CODE</div>
-                <div className="text-amber-400 font-semibold truncate">ICPC Prelims 2026</div>
+              <div className="p-2.5 rounded bg-theme-surface border border-theme-border-subtle shadow-sm">
+                <div className="text-theme-muted text-[10px]">CONTEST CODE</div>
+                <div className="text-amber-600 dark:text-amber-400 font-semibold truncate">ICPC Prelims 2026</div>
               </div>
             </div>
 
@@ -157,16 +162,40 @@ export default function HeroDossier({ onOpenProjects }) {
                   rotateY: tilt.rotateY,
                 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                className="relative rounded-2xl bg-[#111216] border border-white/15 p-3.5 shadow-2xl transition-all duration-300 group hover:border-cyan-500/40 hover:shadow-[0_0_35px_-5px_rgba(6,182,212,0.25)]"
+                className={`relative rounded-2xl bg-theme-surface border border-theme-border p-3.5 shadow-2xl transition-all duration-300 group hover:border-theme-accent/50 ${
+                  isLight
+                    ? 'shadow-[0_8px_30px_rgba(24,24,27,0.06)] hover:shadow-[0_12px_40px_rgba(14,116,144,0.12)]'
+                    : 'hover:shadow-[0_0_35px_-5px_rgba(6,182,212,0.25)]'
+                }`}
               >
                 {/* Hairline Reticle Brackets (Top-Left, Top-Right, Bottom-Left, Bottom-Right) */}
-                <span className="absolute -top-1.5 -left-1.5 w-4 h-4 border-t-2 border-l-2 border-cyan-400 pointer-events-none" />
-                <span className="absolute -top-1.5 -right-1.5 w-4 h-4 border-t-2 border-r-2 border-cyan-400 pointer-events-none" />
-                <span className="absolute -bottom-1.5 -left-1.5 w-4 h-4 border-b-2 border-l-2 border-cyan-400 pointer-events-none" />
-                <span className="absolute -bottom-1.5 -right-1.5 w-4 h-4 border-b-2 border-r-2 border-cyan-400 pointer-events-none" />
+                <span
+                  className={`absolute -top-1.5 -left-1.5 w-4 h-4 border-t-2 border-l-2 pointer-events-none ${
+                    isLight ? 'border-[#0E7490]' : 'border-cyan-400'
+                  }`}
+                />
+                <span
+                  className={`absolute -top-1.5 -right-1.5 w-4 h-4 border-t-2 border-r-2 pointer-events-none ${
+                    isLight ? 'border-[#0E7490]' : 'border-cyan-400'
+                  }`}
+                />
+                <span
+                  className={`absolute -bottom-1.5 -left-1.5 w-4 h-4 border-b-2 border-l-2 pointer-events-none ${
+                    isLight ? 'border-[#0E7490]' : 'border-cyan-400'
+                  }`}
+                />
+                <span
+                  className={`absolute -bottom-1.5 -right-1.5 w-4 h-4 border-b-2 border-r-2 pointer-events-none ${
+                    isLight ? 'border-[#0E7490]' : 'border-cyan-400'
+                  }`}
+                />
 
                 {/* Inner Image Frame Container with Vignette Rim Shadow */}
-                <div className="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-[#09090B]">
+                <div
+                  className={`relative aspect-[4/5] w-full rounded-xl overflow-hidden ${
+                    isLight ? 'bg-[#EDE7DC]' : 'bg-[#09090B]'
+                  }`}
+                >
                   
                   {/* Portrait photo strictly styled with object-cover object-top */}
                   <img
@@ -176,28 +205,67 @@ export default function HeroDossier({ onOpenProjects }) {
                     loading="eager"
                   />
 
-                  {/* Inner Obsidian Rim Shadow / Vignette for seamless dark blend */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-black/20 pointer-events-none" />
-                  <div className="absolute inset-0 ring-1 ring-inset ring-white/10 pointer-events-none" />
+                  {/* Rim Shadow & Vignette tailored to current theme */}
+                  {isLight ? (
+                    <>
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#EDE7DC]/70 via-transparent to-transparent pointer-events-none" />
+                      <div className="absolute inset-0 ring-1 ring-inset ring-[#E5DFD5] pointer-events-none" />
+                    </>
+                  ) : (
+                    <>
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-black/20 pointer-events-none" />
+                      <div className="absolute inset-0 ring-1 ring-inset ring-white/10 pointer-events-none" />
+                    </>
+                  )}
 
                   {/* Top-Right Telemetry Tag */}
-                  <div className="absolute top-3 right-3 px-2 py-1 rounded bg-[#09090B]/80 backdrop-blur-md border border-white/10 text-[10px] font-mono text-zinc-300 flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
+                  <div
+                    className={`absolute top-3 right-3 px-2 py-1 rounded backdrop-blur-md border text-[10px] font-mono flex items-center gap-1.5 ${
+                      isLight
+                        ? 'bg-[#FBF9F5]/90 border-[#E5DFD5] text-[#18181B]'
+                        : 'bg-[#09090B]/80 border-white/10 text-zinc-300'
+                    }`}
+                  >
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full animate-ping ${
+                        isLight ? 'bg-[#0E7490]' : 'bg-cyan-400'
+                      }`}
+                    />
                     <span>REC: 2026</span>
                   </div>
 
                   {/* Bottom HUD Pill: STATUS: ACTIVE // PUNE, IN */}
-                  <div className="absolute bottom-3 inset-x-3 p-2.5 rounded-lg bg-[#09090B]/90 backdrop-blur-md border border-white/10 flex items-center justify-between">
+                  <div
+                    className={`absolute bottom-3 inset-x-3 p-2.5 rounded-lg backdrop-blur-md border flex items-center justify-between shadow-md ${
+                      isLight
+                        ? 'bg-[#F4F0E8]/95 border-[#E5DFD5]'
+                        : 'bg-[#09090B]/90 border-white/10'
+                    }`}
+                  >
                     <div>
-                      <div className="text-[10px] font-mono text-zinc-400 tracking-wider">
+                      <div
+                        className={`text-[10px] font-mono tracking-wider ${
+                          isLight ? 'text-[#57534E]' : 'text-zinc-400'
+                        }`}
+                      >
                         SECURITY ID
                       </div>
-                      <div className="text-xs font-mono font-bold text-white tracking-wide">
+                      <div
+                        className={`text-xs font-mono font-bold tracking-wide ${
+                          isLight ? 'text-[#18181B]' : 'text-white'
+                        }`}
+                      >
                         AP-808 // VERIFIED
                       </div>
                     </div>
-                    <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono font-bold">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    <div
+                      className={`flex items-center gap-1.5 px-2 py-1 rounded text-[10px] font-mono font-bold ${
+                        isLight
+                          ? 'bg-emerald-50 border border-emerald-300 text-[#059669]'
+                          : 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-400'
+                      }`}
+                    >
+                      <span className={`w-1.5 h-1.5 rounded-full ${isLight ? 'bg-[#059669]' : 'bg-emerald-400'}`} />
                       <span>ACTIVE</span>
                     </div>
                   </div>
@@ -205,9 +273,9 @@ export default function HeroDossier({ onOpenProjects }) {
                 </div>
 
                 {/* Bottom Frame Monospace Signature */}
-                <div className="mt-3 px-1 flex items-center justify-between text-[10px] font-mono text-zinc-500">
+                <div className="mt-3 px-1 flex items-center justify-between text-[10px] font-mono text-theme-muted">
                   <span>BIO-SPEC // 768x1024</span>
-                  <span className="text-zinc-400 font-medium">ADITYA PATIL</span>
+                  <span className="text-theme-secondary font-medium">ADITYA PATIL</span>
                 </div>
 
               </motion.div>

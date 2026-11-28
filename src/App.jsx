@@ -13,6 +13,36 @@ import ContactFooter from './components/ContactFooter';
 import { PROFILE, PROJECTS } from './data/portfolioData';
 
 export default function App() {
+  // Theme State ("dark" by default, "light" for Alabaster Cream)
+  const [theme, setTheme] = useState(() => {
+    try {
+      const saved = localStorage.getItem('aadi_theme');
+      return saved === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+
+  // Apply data-theme and Tailwind dark/light classes to <html>
+  useEffect(() => {
+    const root = document.documentElement;
+    root.setAttribute('data-theme', theme);
+    if (theme === 'light') {
+      root.classList.remove('dark');
+      root.classList.add('light');
+    } else {
+      root.classList.remove('light');
+      root.classList.add('dark');
+    }
+    try {
+      localStorage.setItem('aadi_theme', theme);
+    } catch {}
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
   // Vault Gate State (Persisted in sessionStorage so repeat visitors aren't trapped)
   const [isVaultUnlocked, setIsVaultUnlocked] = useState(() => {
     try {
@@ -39,7 +69,6 @@ export default function App() {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    // Run once on mount & resize
     handleScroll();
     window.addEventListener('resize', handleScroll);
     return () => {
@@ -62,13 +91,9 @@ export default function App() {
   }, []);
 
   // Calculate live exploration clearance percentage (15% entry → 100% full traversal)
-  // 1. Scroll progression covers up to 75% across the sections
   const scrollComponent = scrollProgress * 75;
-  // 2. Base entry clearance level upon unlocking the vault: 15%
   const baseComponent = isVaultUnlocked ? 15 : 0;
-  // 3. File inspection bonuses (each project dossier inspected adds +3%, up to +18%)
   const fileBonus = Math.min(18, inspectedFiles.size * 3);
-  // Reaching the bottom (scrollProgress > 0.88) or inspecting all files awards full 100%
   const computedScore = Math.round(baseComponent + scrollComponent + fileBonus);
   const clearancePercent = !isVaultUnlocked
     ? 0
@@ -112,20 +137,20 @@ export default function App() {
       setEmailCopiedToast(true);
       setTimeout(() => setEmailCopiedToast(false), 3500);
     }).catch(() => {
-      // Fallback
       setEmailCopiedToast(true);
       setTimeout(() => setEmailCopiedToast(false), 3500);
     });
   };
 
   return (
-    <div className="bg-[#09090B] text-zinc-100 min-h-screen relative font-sans selection:bg-cyan-500/20 selection:text-cyan-300">
+    <div className="bg-theme-bg text-theme-primary min-h-screen relative font-sans transition-colors duration-300 selection:bg-cyan-500/20 selection:text-cyan-600 dark:selection:text-cyan-300">
       
       {/* 1. Signature Interactive Vault Opening Blast Door Overlay */}
       <VaultLockSequence
         isUnlocked={isVaultUnlocked}
         onUnlock={handleUnlockVault}
         onSkip={handleSkipIntro}
+        theme={theme}
       />
 
       {/* 2. Top Floating Clearance HUD Micro-Bar */}
@@ -136,6 +161,8 @@ export default function App() {
         achievedFullClearance={achievedFullClearance}
         onRelockVault={handleRelockVault}
         onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       {/* 3. Quick Command Terminal (Ctrl+K / ⌘K) */}
@@ -145,6 +172,8 @@ export default function App() {
         onRelockVault={handleRelockVault}
         onCopyEmail={handleCopyEmail}
         emailCopied={emailCopiedToast}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       {/* 4. Main Portfolio Sections */}
@@ -161,25 +190,28 @@ export default function App() {
           onOpenProjects={() => {
             document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
           }}
+          theme={theme}
         />
 
         {/* Section 2: Featured Classified Projects (6 Files) */}
         <ProjectVaultFiles
           onInspectProject={handleInspectProject}
           inspectedIds={inspectedFiles}
+          theme={theme}
         />
 
         {/* Section 3: Credentials, Experience & Authenticated Badges */}
-        <ExperienceAndBadges />
+        <ExperienceAndBadges theme={theme} />
 
         {/* Section 4: Skills Matrix & Education Timeline */}
-        <SkillsAndEducation />
+        <SkillsAndEducation theme={theme} />
 
         {/* Section 5: Connect Footer & Direct Transmission Channel */}
         <ContactFooter
           onCopyEmail={handleCopyEmail}
           emailCopied={emailCopiedToast}
           onRelockVault={handleRelockVault}
+          theme={theme}
         />
       </motion.main>
 
@@ -190,9 +222,9 @@ export default function App() {
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#111216] border border-cyan-500/40 text-xs font-mono text-white shadow-2xl backdrop-blur-md"
+            className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-theme-surface border border-theme-border text-xs font-mono text-theme-primary shadow-2xl backdrop-blur-md"
           >
-            <Check className="w-4 h-4 text-emerald-400" />
+            <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             <span>EMAIL COPIED: {PROFILE.email}</span>
           </motion.div>
         )}
