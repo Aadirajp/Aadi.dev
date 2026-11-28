@@ -1,5 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="20" fill="#09090B"/>
-  <rect x="10" y="10" width="80" height="80" rx="12" fill="none" stroke="#06B6D4" stroke-width="4"/>
-  <text x="50%" y="62%" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="44" fill="#FFFFFF">A</text>
+  <!-- Dark Obsidian Canvas -->
+  <rect width="100" height="100" rx="22" fill="#09090B"/>
+  <rect x="5" y="5" width="90" height="90" rx="18" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+  
+  <!-- Faceted Cyber Shield Aperture -->
+  <polygon points="50,14 84,31 84,69 50,86 16,69 16,31" fill="#111216" stroke="#06B6D4" stroke-width="3" stroke-linejoin="round"/>
+  
+  <!-- Corner Ticks -->
+  <line x1="50" y1="14" x2="50" y2="22" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+  <line x1="84" y1="69" x2="77" y2="65" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+  <line x1="16" y1="69" x2="23" y2="65" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- Stylized Monogram Apex 'A' -->
+  <path d="M50 26L68 64H57L50 50L43 64H32L50 26Z" fill="url(#fav-gradient)"/>
+  
+  <!-- Quantum Core Node -->
+  <circle cx="50" cy="52" r="3.5" fill="#67E8F9"/>
+  <line x1="42" y1="58" x2="58" y2="58" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"/>
+  
+  <defs>
+    <linearGradient id="fav-gradient" x1="50" y1="26" x2="50" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F0F9FF"/>
+      <stop offset="0.5" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
 </svg>

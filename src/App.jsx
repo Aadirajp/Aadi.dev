@@ -39,7 +39,13 @@ export default function App() {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    // Run once on mount & resize
+    handleScroll();
+    window.addEventListener('resize', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
   // Global keyboard shortcut for Command Palette: Ctrl+K or ⌘K
@@ -55,12 +61,20 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Calculate live clearance percentage (Base 30% on unlock + scroll progress + file inspections)
-  const fileScore = (inspectedFiles.size / PROJECTS.length) * 40;
-  const scrollScore = scrollProgress * 30;
-  const baseScore = isVaultUnlocked ? 30 : 0;
-  const rawClearance = Math.min(100, Math.round(baseScore + scrollScore + fileScore));
-  const clearancePercent = isVaultUnlocked ? Math.max(30, rawClearance) : 0;
+  // Calculate live exploration clearance percentage (15% entry → 100% full traversal)
+  // 1. Scroll progression covers up to 75% across the sections
+  const scrollComponent = scrollProgress * 75;
+  // 2. Base entry clearance level upon unlocking the vault: 15%
+  const baseComponent = isVaultUnlocked ? 15 : 0;
+  // 3. File inspection bonuses (each project dossier inspected adds +3%, up to +18%)
+  const fileBonus = Math.min(18, inspectedFiles.size * 3);
+  // Reaching the bottom (scrollProgress > 0.88) or inspecting all files awards full 100%
+  const computedScore = Math.round(baseComponent + scrollComponent + fileBonus);
+  const clearancePercent = !isVaultUnlocked
+    ? 0
+    : scrollProgress > 0.88 || computedScore >= 98
+    ? 100
+    : Math.max(15, Math.min(99, computedScore));
   const achievedFullClearance = clearancePercent >= 100;
 
   const handleUnlockVault = () => {
