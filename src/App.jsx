@@ -23,17 +23,26 @@ export default function App() {
     }
   });
 
-  // Apply data-theme and Tailwind dark/light classes to <html>
+  // Apply data-theme and Tailwind dark/light classes to <html> & <body>
   useEffect(() => {
     const root = document.documentElement;
+    const body = document.body;
+
     root.setAttribute('data-theme', theme);
+    body.setAttribute('data-theme', theme);
+
     if (theme === 'light') {
       root.classList.remove('dark');
       root.classList.add('light');
+      body.classList.remove('dark');
+      body.classList.add('light');
     } else {
       root.classList.remove('light');
       root.classList.add('dark');
+      body.classList.remove('light');
+      body.classList.add('dark');
     }
+
     try {
       localStorage.setItem('aadi_theme', theme);
     } catch {}
@@ -143,7 +152,7 @@ export default function App() {
   };
 
   return (
-    <div className="bg-theme-bg text-theme-primary min-h-screen relative font-sans transition-colors duration-300 selection:bg-cyan-500/20 selection:text-cyan-600 dark:selection:text-cyan-300">
+    <div className="bg-canvas text-primary min-h-screen relative font-sans transition-colors duration-300">
       
       {/* 1. Signature Interactive Vault Opening Blast Door Overlay */}
       <VaultLockSequence
@@ -222,7 +231,7 @@ export default function App() {
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-theme-surface border border-theme-border text-xs font-mono text-theme-primary shadow-2xl backdrop-blur-md"
+            className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-card border border-theme text-xs font-mono text-primary shadow-2xl backdrop-blur-md"
           >
             <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             <span>EMAIL COPIED: {PROFILE.email}</span>

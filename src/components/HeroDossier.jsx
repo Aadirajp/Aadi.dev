@@ -47,15 +47,15 @@ export default function HeroDossier({ onOpenProjects, theme = 'dark' }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Top Dossier Header Metadata */}
-        <div className="flex flex-wrap items-center justify-between border-b border-theme-border pb-4 mb-8 sm:mb-12 text-xs font-mono text-theme-secondary gap-3">
+        <div className="flex flex-wrap items-center justify-between border-b border-theme pb-4 mb-8 sm:mb-12 text-xs font-mono text-secondary gap-3">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)] animate-pulse" />
-            <span className="text-theme-primary font-semibold">{PROFILE.status}</span>
+            <span className={`w-2 h-2 rounded-full animate-pulse ${isLight ? 'bg-[#059669]' : 'bg-emerald-400'}`} />
+            <span className="text-primary font-semibold">{PROFILE.status}</span>
           </div>
           <div className="flex items-center gap-4">
             <span>LOCATION: {PROFILE.location}</span>
-            <span className="text-theme-border-bright">|</span>
-            <span className="text-theme-accent font-semibold">{PROFILE.agentId}</span>
+            <span className="opacity-40">|</span>
+            <span className="text-accent font-semibold">{PROFILE.agentId}</span>
           </div>
         </div>
 
@@ -66,23 +66,23 @@ export default function HeroDossier({ onOpenProjects, theme = 'dark' }) {
           <div className="lg:col-span-7 space-y-6">
             
             {/* Classification Eyebrow */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-theme-surface border border-theme-border text-xs font-mono text-theme-accent">
-              <Terminal className="w-3.5 h-3.5 text-theme-accent" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-surface border border-theme text-xs font-mono text-accent">
+              <Terminal className="w-3.5 h-3.5 text-accent" />
               <span>CLASSIFIED PERSONNEL DOSSIER</span>
             </div>
 
             {/* Name & Title */}
             <div>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-theme-primary font-sans">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-primary font-sans">
                 {PROFILE.name}
               </h1>
-              <p className="mt-2 text-lg sm:text-xl font-mono text-theme-accent font-medium">
+              <p className="mt-2 text-lg sm:text-xl font-mono text-accent font-medium">
                 {PROFILE.role}
               </p>
             </div>
 
             {/* Bio Paragraph */}
-            <p className="text-theme-secondary leading-relaxed text-base sm:text-lg font-sans max-w-2xl">
+            <p className="text-secondary leading-relaxed text-base sm:text-lg font-sans max-w-2xl">
               {PROFILE.bio}
             </p>
 
@@ -91,9 +91,13 @@ export default function HeroDossier({ onOpenProjects, theme = 'dark' }) {
               <button
                 type="button"
                 onClick={onOpenProjects}
-                className="px-5 py-3 rounded-lg bg-cyan-500 hover:bg-cyan-400 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-black font-mono font-semibold text-xs tracking-wider uppercase transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:shadow-[0_0_30px_rgba(6,182,212,0.5)] active:scale-95 flex items-center gap-2 cursor-pointer"
+                className={`px-5 py-3 rounded-lg font-mono font-semibold text-xs tracking-wider uppercase transition-all active:scale-95 flex items-center gap-2 cursor-pointer ${
+                  isLight
+                    ? 'bg-[#0E7490] hover:bg-[#155E75] text-white shadow-[0_0_20px_rgba(14,116,144,0.3)] hover:shadow-[0_0_30px_rgba(14,116,144,0.5)]'
+                    : 'bg-cyan-500 hover:bg-cyan-400 text-black shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:shadow-[0_0_30px_rgba(6,182,212,0.5)]'
+                }`}
               >
-                <FolderOpen className="w-4 h-4 text-black" />
+                <FolderOpen className="w-4 h-4" />
                 <span>OPEN VAULT FILES</span>
               </button>
 
@@ -101,9 +105,9 @@ export default function HeroDossier({ onOpenProjects, theme = 'dark' }) {
                 href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-3 rounded-lg bg-theme-surface hover:bg-theme-surface-subtle border border-theme-border hover:border-theme-border-bright text-theme-primary font-mono text-xs font-medium tracking-wide transition-all flex items-center gap-2 cursor-pointer shadow-sm"
+                className="px-4 py-3 rounded-lg bg-surface hover:bg-surface-subtle border border-theme hover:border-theme-bright text-primary font-mono text-xs font-medium tracking-wide transition-all flex items-center gap-2 cursor-pointer shadow-theme-card"
               >
-                <Github className="w-4 h-4 text-theme-secondary" />
+                <Github className="w-4 h-4 text-secondary" />
                 <span>GITHUB</span>
               </a>
 
@@ -111,9 +115,9 @@ export default function HeroDossier({ onOpenProjects, theme = 'dark' }) {
                 href={PROFILE.codeforces}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-3 rounded-lg bg-theme-surface hover:bg-theme-surface-subtle border border-theme-border hover:border-amber-500/40 text-theme-primary font-mono text-xs font-medium tracking-wide transition-all flex items-center gap-2 cursor-pointer shadow-sm"
+                className="px-4 py-3 rounded-lg bg-surface hover:bg-surface-subtle border border-theme hover:border-amber-500/50 text-primary font-mono text-xs font-medium tracking-wide transition-all flex items-center gap-2 cursor-pointer shadow-theme-card"
               >
-                <Code2 className="w-4 h-4 text-amber-500 dark:text-amber-400" />
+                <Code2 className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                 <span>CODEFORCES</span>
               </a>
 
@@ -121,25 +125,25 @@ export default function HeroDossier({ onOpenProjects, theme = 'dark' }) {
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-3 rounded-lg bg-theme-surface hover:bg-theme-surface-subtle border border-theme-border hover:border-blue-500/40 text-theme-primary font-mono text-xs font-medium tracking-wide transition-all flex items-center gap-2 cursor-pointer shadow-sm"
+                className="px-4 py-3 rounded-lg bg-surface hover:bg-surface-subtle border border-theme hover:border-blue-500/50 text-primary font-mono text-xs font-medium tracking-wide transition-all flex items-center gap-2 cursor-pointer shadow-theme-card"
               >
-                <Linkedin className="w-4 h-4 text-blue-500 dark:text-blue-400" />
+                <Linkedin className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 <span>LINKEDIN</span>
               </a>
             </div>
 
             {/* Key Quick Facts Pill Array */}
-            <div className="pt-4 grid grid-cols-2 sm:grid-cols-3 gap-3 border-t border-theme-border text-xs font-mono">
-              <div className="p-2.5 rounded bg-theme-surface border border-theme-border-subtle shadow-sm">
-                <div className="text-theme-muted text-[10px]">AFFILIATION</div>
-                <div className="text-theme-primary font-semibold truncate">NST ADYPU</div>
+            <div className="pt-4 grid grid-cols-2 sm:grid-cols-3 gap-3 border-t border-theme text-xs font-mono">
+              <div className="p-2.5 rounded bg-card border border-theme shadow-theme-card">
+                <div className="text-muted text-[10px]">AFFILIATION</div>
+                <div className="text-primary font-semibold truncate">NST ADYPU</div>
               </div>
-              <div className="p-2.5 rounded bg-theme-surface border border-theme-border-subtle shadow-sm">
-                <div className="text-theme-muted text-[10px]">QUANT RESEARCH</div>
-                <div className="text-theme-primary font-semibold truncate">WorldQuant BRAIN</div>
+              <div className="p-2.5 rounded bg-card border border-theme shadow-theme-card">
+                <div className="text-muted text-[10px]">QUANT RESEARCH</div>
+                <div className="text-primary font-semibold truncate">WorldQuant BRAIN</div>
               </div>
-              <div className="p-2.5 rounded bg-theme-surface border border-theme-border-subtle shadow-sm">
-                <div className="text-theme-muted text-[10px]">CONTEST CODE</div>
+              <div className="p-2.5 rounded bg-card border border-theme shadow-theme-card">
+                <div className="text-muted text-[10px]">CONTEST CODE</div>
                 <div className="text-amber-600 dark:text-amber-400 font-semibold truncate">ICPC Prelims 2026</div>
               </div>
             </div>
@@ -162,11 +166,7 @@ export default function HeroDossier({ onOpenProjects, theme = 'dark' }) {
                   rotateY: tilt.rotateY,
                 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                className={`relative rounded-2xl bg-theme-surface border border-theme-border p-3.5 shadow-2xl transition-all duration-300 group hover:border-theme-accent/50 ${
-                  isLight
-                    ? 'shadow-[0_8px_30px_rgba(24,24,27,0.06)] hover:shadow-[0_12px_40px_rgba(14,116,144,0.12)]'
-                    : 'hover:shadow-[0_0_35px_-5px_rgba(6,182,212,0.25)]'
-                }`}
+                className="relative rounded-2xl bg-surface border border-theme p-3.5 shadow-theme-card transition-all duration-300 group hover:border-accent/50"
               >
                 {/* Hairline Reticle Brackets (Top-Left, Top-Right, Bottom-Left, Bottom-Right) */}
                 <span
@@ -191,11 +191,7 @@ export default function HeroDossier({ onOpenProjects, theme = 'dark' }) {
                 />
 
                 {/* Inner Image Frame Container with Vignette Rim Shadow */}
-                <div
-                  className={`relative aspect-[4/5] w-full rounded-xl overflow-hidden ${
-                    isLight ? 'bg-[#EDE7DC]' : 'bg-[#09090B]'
-                  }`}
-                >
+                <div className="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-card-subtle">
                   
                   {/* Portrait photo strictly styled with object-cover object-top */}
                   <img
@@ -219,13 +215,7 @@ export default function HeroDossier({ onOpenProjects, theme = 'dark' }) {
                   )}
 
                   {/* Top-Right Telemetry Tag */}
-                  <div
-                    className={`absolute top-3 right-3 px-2 py-1 rounded backdrop-blur-md border text-[10px] font-mono flex items-center gap-1.5 ${
-                      isLight
-                        ? 'bg-[#FBF9F5]/90 border-[#E5DFD5] text-[#18181B]'
-                        : 'bg-[#09090B]/80 border-white/10 text-zinc-300'
-                    }`}
-                  >
+                  <div className="absolute top-3 right-3 px-2 py-1 rounded backdrop-blur-md border border-theme bg-surface/90 text-[10px] font-mono text-primary flex items-center gap-1.5">
                     <span
                       className={`w-1.5 h-1.5 rounded-full animate-ping ${
                         isLight ? 'bg-[#0E7490]' : 'bg-cyan-400'
@@ -235,26 +225,12 @@ export default function HeroDossier({ onOpenProjects, theme = 'dark' }) {
                   </div>
 
                   {/* Bottom HUD Pill: STATUS: ACTIVE // PUNE, IN */}
-                  <div
-                    className={`absolute bottom-3 inset-x-3 p-2.5 rounded-lg backdrop-blur-md border flex items-center justify-between shadow-md ${
-                      isLight
-                        ? 'bg-[#F4F0E8]/95 border-[#E5DFD5]'
-                        : 'bg-[#09090B]/90 border-white/10'
-                    }`}
-                  >
+                  <div className="absolute bottom-3 inset-x-3 p-2.5 rounded-lg backdrop-blur-md border border-theme bg-surface/95 flex items-center justify-between shadow-theme-card">
                     <div>
-                      <div
-                        className={`text-[10px] font-mono tracking-wider ${
-                          isLight ? 'text-[#57534E]' : 'text-zinc-400'
-                        }`}
-                      >
+                      <div className="text-[10px] font-mono tracking-wider text-secondary">
                         SECURITY ID
                       </div>
-                      <div
-                        className={`text-xs font-mono font-bold tracking-wide ${
-                          isLight ? 'text-[#18181B]' : 'text-white'
-                        }`}
-                      >
+                      <div className="text-xs font-mono font-bold tracking-wide text-primary">
                         AP-808 // VERIFIED
                       </div>
                     </div>
@@ -273,9 +249,9 @@ export default function HeroDossier({ onOpenProjects, theme = 'dark' }) {
                 </div>
 
                 {/* Bottom Frame Monospace Signature */}
-                <div className="mt-3 px-1 flex items-center justify-between text-[10px] font-mono text-theme-muted">
+                <div className="mt-3 px-1 flex items-center justify-between text-[10px] font-mono text-muted">
                   <span>BIO-SPEC // 768x1024</span>
-                  <span className="text-theme-secondary font-medium">ADITYA PATIL</span>
+                  <span className="text-secondary font-medium">ADITYA PATIL</span>
                 </div>
 
               </motion.div>

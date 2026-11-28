@@ -64,7 +64,9 @@ export default function VaultLockSequence({ isUnlocked, onUnlock, onSkip, theme 
   const boltGuide = isLight
     ? 'bg-[#E5DFD5] border-t border-b border-[#D8D0C5]'
     : 'bg-zinc-800 border-t border-b border-white/15';
-  const boltColor = isLight ? 'bg-[#0E7490] shadow-[0_0_12px_rgba(14,116,144,0.6)]' : 'bg-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.8)]';
+  const boltColor = isLight
+    ? 'bg-[#0E7490] shadow-[0_0_12px_rgba(14,116,144,0.6)]'
+    : 'bg-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.8)]';
   const dialStrokePrimary = isLight ? '#27272A' : 'rgba(255,255,255,0.08)';
   const dialStrokeAccent = isLight ? '#0E7490' : 'rgba(6, 182, 212, 0.2)';
   const tickStroke = isLight ? '#57534E' : 'rgba(255, 255, 255, 0.2)';
@@ -93,7 +95,7 @@ export default function VaultLockSequence({ isUnlocked, onUnlock, onSkip, theme 
           >
             {/* Machined Door Panels */}
             <div className={`absolute inset-y-0 right-0 w-24 border-l ${doorPanelOverlay}`} />
-            <div className="absolute top-8 left-8 text-[10px] font-mono tracking-widest text-theme-muted uppercase flex items-center gap-2">
+            <div className="absolute top-8 left-8 text-[10px] font-mono tracking-widest text-muted uppercase flex items-center gap-2">
               <span className={`w-1.5 h-1.5 rounded-full animate-ping ${isLight ? 'bg-[#0E7490]' : 'bg-cyan-500/80'}`} />
               <span>VAULT_DOOR_L // SECTOR_01</span>
             </div>
@@ -117,7 +119,7 @@ export default function VaultLockSequence({ isUnlocked, onUnlock, onSkip, theme 
           >
             {/* Machined Door Panels */}
             <div className={`absolute inset-y-0 left-0 w-24 border-r ${doorPanelOverlayR}`} />
-            <div className="absolute top-8 right-8 text-[10px] font-mono tracking-widest text-theme-muted uppercase flex items-center gap-2">
+            <div className="absolute top-8 right-8 text-[10px] font-mono tracking-widest text-muted uppercase flex items-center gap-2">
               <span>VAULT_DOOR_R // SECTOR_02</span>
               <span className={`w-1.5 h-1.5 rounded-full ${isLight ? 'bg-[#0E7490]' : 'bg-cyan-500/80'}`} />
             </div>
@@ -131,7 +133,7 @@ export default function VaultLockSequence({ isUnlocked, onUnlock, onSkip, theme 
           <button
             type="button"
             onClick={onSkip}
-            className="absolute top-6 right-6 z-50 px-3 py-1.5 rounded-md border border-theme-border bg-theme-surface/85 backdrop-blur-md text-xs font-mono text-theme-secondary hover:text-theme-primary hover:border-theme-accent transition-all cursor-pointer shadow-lg"
+            className="absolute top-6 right-6 z-50 px-3 py-1.5 rounded-md border border-theme bg-surface/85 backdrop-blur-md text-xs font-mono text-secondary hover:text-primary hover:border-accent transition-all cursor-pointer shadow-theme-card"
             title="Skip Vault entrance animation"
           >
             [ESC / SKIP INTRO]
@@ -264,8 +266,8 @@ export default function VaultLockSequence({ isUnlocked, onUnlock, onSkip, theme 
                 />
 
                 {/* Central Core & Interactive Button */}
-                <div className="relative z-10 w-44 h-44 rounded-full bg-theme-surface border-2 border-theme-border-bright p-2 shadow-2xl flex flex-col items-center justify-center text-center">
-                  <div className="w-full h-full rounded-full border border-theme-border bg-theme-bg flex flex-col items-center justify-center p-3 relative overflow-hidden group">
+                <div className="relative z-10 w-44 h-44 rounded-full bg-surface border-2 border-theme-bright p-2 shadow-2xl flex flex-col items-center justify-center text-center">
+                  <div className="w-full h-full rounded-full border border-theme bg-canvas flex flex-col items-center justify-center p-3 relative overflow-hidden group">
                     
                     {/* Micro-Flash Seam Effect on Unlock */}
                     {phase === 'retracting' && (
@@ -286,10 +288,10 @@ export default function VaultLockSequence({ isUnlocked, onUnlock, onSkip, theme 
                           animate={{ rotate: 360 }}
                           transition={{ repeat: Infinity, duration: 0.8, ease: 'linear' }}
                         >
-                          <Unlock className="w-7 h-7 text-theme-accent" />
+                          <Unlock className="w-7 h-7 text-accent" />
                         </motion.div>
                       ) : (
-                        <Lock className="w-7 h-7 text-theme-secondary group-hover:text-theme-accent transition-colors" />
+                        <Lock className="w-7 h-7 text-secondary group-hover:text-accent transition-colors" />
                       )}
                     </div>
 
@@ -298,13 +300,13 @@ export default function VaultLockSequence({ isUnlocked, onUnlock, onSkip, theme 
                       type="button"
                       disabled={phase !== 'idle'}
                       onClick={triggerUnlock}
-                      className="w-full py-1.5 px-3 rounded bg-theme-surface hover:bg-theme-accent/20 border border-theme-border hover:border-theme-accent text-xs font-mono font-semibold tracking-wider text-theme-primary transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-md active:scale-95"
+                      className="w-full py-1.5 px-3 rounded bg-card hover:bg-accent/20 border border-theme hover:border-accent text-xs font-mono font-semibold tracking-wider text-primary transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-md active:scale-95"
                     >
                       <span>{phase === 'idle' ? 'UNLOCK VAULT' : 'ACCESSING'}</span>
-                      {phase === 'idle' && <ChevronRight className="w-3.5 h-3.5 text-theme-accent" />}
+                      {phase === 'idle' && <ChevronRight className="w-3.5 h-3.5 text-accent" />}
                     </button>
 
-                    <span className="text-[9px] font-mono text-theme-muted mt-1.5 tracking-tight">
+                    <span className="text-[9px] font-mono text-muted mt-1.5 tracking-tight">
                       [PRESS ENTER OR SPACE]
                     </span>
                   </div>
@@ -312,17 +314,17 @@ export default function VaultLockSequence({ isUnlocked, onUnlock, onSkip, theme 
               </div>
 
               {/* Status Readout Banner */}
-              <div className="mt-8 px-4 py-2 rounded-lg bg-theme-surface/90 border border-theme-border shadow-lg flex items-center gap-2 max-w-sm text-center">
+              <div className="mt-8 px-4 py-2 rounded-lg bg-surface/90 border border-theme shadow-theme-card flex items-center gap-2 max-w-sm text-center">
                 <div
                   className={`w-2 h-2 rounded-full ${
                     phase === 'granted' || phase === 'retracting' || phase === 'doors_opening'
                       ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]'
                       : phase === 'verifying'
                       ? 'bg-amber-400 animate-ping'
-                      : 'bg-theme-accent'
+                      : 'bg-accent'
                   }`}
                 />
-                <span className="text-xs font-mono text-theme-primary tracking-wide font-medium">
+                <span className="text-xs font-mono text-primary tracking-wide font-medium">
                   {readout}
                 </span>
               </div>

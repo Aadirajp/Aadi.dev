@@ -115,19 +115,19 @@ export default function ClearanceHUD({
       <div className="max-w-7xl mx-auto flex items-center justify-between pointer-events-auto">
         
         {/* Left: Brand Monogram & Clearance Level */}
-        <div className="flex items-center gap-3 bg-theme-surface/90 backdrop-blur-md border border-theme-border hover:border-theme-border-bright rounded-full px-3.5 py-1.5 shadow-xl transition-all">
+        <div className="flex items-center gap-3 bg-surface/90 backdrop-blur-md border border-theme hover:border-theme-bright rounded-full px-3.5 py-1.5 shadow-theme-card transition-all">
           <div className="flex items-center gap-2">
             <VaultMonogram theme={theme} />
-            <span className="font-mono text-xs font-bold tracking-wider text-theme-primary hidden sm:inline">
-              AADI<span className="text-theme-accent">.VAULT</span>
+            <span className="font-mono text-xs font-bold tracking-wider text-primary hidden sm:inline">
+              AADI<span className="text-accent">.VAULT</span>
             </span>
           </div>
 
-          <div className="h-3.5 w-[1px] bg-theme-border" />
+          <div className="h-3.5 w-[1px] bg-theme" />
 
           {/* Clearance Progress Metric */}
           <div className="flex items-center gap-2.5">
-            <div className="w-20 sm:w-28 h-2 bg-theme-card-subtle rounded-full overflow-hidden border border-theme-border p-[1px]">
+            <div className="w-20 sm:w-28 h-2 bg-card-subtle rounded-full overflow-hidden border border-theme p-[1px]">
               <motion.div
                 className={`h-full rounded-full transition-all duration-300 relative ${
                   achievedFullClearance
@@ -140,15 +140,15 @@ export default function ClearanceHUD({
                 transition={{ duration: 0.35, ease: 'easeOut' }}
               />
             </div>
-            <span className="font-mono text-xs text-theme-primary tabular-nums font-semibold tracking-tight">
+            <span className="font-mono text-xs text-primary tabular-nums font-semibold tracking-tight">
               {clearancePercent}%
             </span>
           </div>
 
           {/* Badge confirmation at 100% */}
           {achievedFullClearance && (
-            <span className="hidden md:flex items-center gap-1 text-[10px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full font-semibold">
-              <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+            <span className="hidden md:flex items-center gap-1 text-[10px] font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full font-semibold">
+              <CheckCircle2 className="w-3 h-3 text-emerald-700 dark:text-emerald-400" />
               FULL CLEARANCE
             </span>
           )}
@@ -161,7 +161,7 @@ export default function ClearanceHUD({
           <button
             type="button"
             onClick={onToggleTheme}
-            className="flex items-center gap-1.5 bg-theme-surface/90 hover:bg-theme-surface-subtle backdrop-blur-md border border-theme-border hover:border-theme-border-bright rounded-full px-3 py-1.5 shadow-xl text-xs font-mono text-theme-secondary hover:text-theme-primary transition-all cursor-pointer"
+            className="flex items-center gap-1.5 bg-surface/90 hover:bg-surface-subtle backdrop-blur-md border border-theme hover:border-theme-bright rounded-full px-3 py-1.5 shadow-theme-card text-xs font-mono transition-all cursor-pointer"
             title={`Switch to ${isLight ? 'Obsidian Noir Dark' : 'Alabaster Cream Light'} Theme`}
           >
             {isLight ? (
@@ -174,7 +174,7 @@ export default function ClearanceHUD({
             ) : (
               <>
                 <Moon className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                <span className="hidden sm:inline font-semibold text-[11px] tracking-wider text-zinc-300">
+                <span className="hidden sm:inline font-semibold text-[11px] tracking-wider text-secondary">
                   OBSIDIAN
                 </span>
               </>
@@ -182,10 +182,10 @@ export default function ClearanceHUD({
           </button>
 
           {/* Dossiers Inspected Counter */}
-          <div className="hidden sm:flex items-center gap-1.5 bg-theme-surface/85 backdrop-blur-md border border-theme-border rounded-full px-3 py-1.5 shadow-xl text-[11px] font-mono text-theme-secondary">
-            <FileText className="w-3.5 h-3.5 text-theme-accent" />
+          <div className="hidden sm:flex items-center gap-1.5 bg-surface/85 backdrop-blur-md border border-theme rounded-full px-3 py-1.5 shadow-theme-card text-[11px] font-mono text-secondary">
+            <FileText className="w-3.5 h-3.5 text-accent" />
             <span>
-              DOSSIERS: <strong className="text-theme-primary tabular-nums">{inspectedFilesCount}</strong>/{totalFilesCount}
+              DOSSIERS: <strong className="text-primary tabular-nums">{inspectedFilesCount}</strong>/{totalFilesCount}
             </span>
           </div>
 
@@ -193,12 +193,12 @@ export default function ClearanceHUD({
           <button
             type="button"
             onClick={onOpenCommandPalette}
-            className="flex items-center gap-1.5 bg-theme-surface/85 hover:bg-theme-surface-subtle backdrop-blur-md border border-theme-border hover:border-theme-accent/50 rounded-full px-3 py-1.5 shadow-xl text-xs font-mono text-theme-secondary hover:text-theme-primary transition-all cursor-pointer"
+            className="flex items-center gap-1.5 bg-surface/85 hover:bg-surface-subtle backdrop-blur-md border border-theme hover:border-accent/50 rounded-full px-3 py-1.5 shadow-theme-card text-xs font-mono text-secondary hover:text-primary transition-all cursor-pointer"
             title="Open Quick Command Terminal (Ctrl+K or ⌘K)"
           >
-            <Terminal className="w-3.5 h-3.5 text-theme-accent" />
+            <Terminal className="w-3.5 h-3.5 text-accent" />
             <span className="hidden md:inline font-medium">TERMINAL</span>
-            <kbd className="px-1.5 py-0.2 text-[10px] rounded bg-theme-card-subtle text-theme-secondary border border-theme-border">
+            <kbd className="px-1.5 py-0.2 text-[10px] rounded bg-card-subtle text-secondary border border-theme">
               ⌘K
             </kbd>
           </button>
@@ -207,7 +207,7 @@ export default function ClearanceHUD({
           <button
             type="button"
             onClick={onRelockVault}
-            className="p-1.5 rounded-full bg-theme-surface/85 hover:bg-theme-surface-subtle backdrop-blur-md border border-theme-border hover:border-amber-500/50 shadow-xl text-theme-secondary hover:text-amber-500 transition-all cursor-pointer"
+            className="p-1.5 rounded-full bg-surface/85 hover:bg-surface-subtle backdrop-blur-md border border-theme hover:border-amber-500/50 shadow-theme-card text-secondary hover:text-amber-500 transition-all cursor-pointer"
             title="Re-Lock Vault (Replay Opening Blast Door Sequence)"
           >
             <Lock className="w-4 h-4" />
