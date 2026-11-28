@@ -13,13 +13,13 @@ import ContactFooter from './components/ContactFooter';
 import { PROFILE, PROJECTS } from './data/portfolioData';
 
 export default function App() {
-  // Theme State ("dark" by default, "light" for Alabaster Cream)
+  // Theme State ("light" by default for Alabaster Cream, "dark" for Obsidian Vault)
   const [theme, setTheme] = useState(() => {
     try {
       const saved = localStorage.getItem('aadi_theme');
-      return saved === 'light' ? 'light' : 'dark';
+      return saved === 'dark' ? 'dark' : 'light';
     } catch {
-      return 'dark';
+      return 'light';
     }
   });
 
