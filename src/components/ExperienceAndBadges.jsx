@@ -42,7 +42,11 @@ export default function ExperienceAndBadges({ theme = 'dark' }) {
                 onClick={() => setActiveBadge(activeBadge === milestone.id ? null : milestone.id)}
                 className={`p-5 rounded-xl border transition-all cursor-pointer shadow-theme-card ${
                   activeBadge === milestone.id
-                    ? 'bg-surface border-accent'
+                    ? isLight
+                      ? 'bg-card border-[#0E7490] shadow-[0_4px_16px_rgba(14,116,144,0.12)]'
+                      : 'bg-surface border-accent'
+                    : isLight
+                    ? 'bg-card border-[#D8D0C5] hover:border-[#B8AEA0]'
                     : 'bg-card border-theme hover:border-theme-bright'
                 }`}
               >
@@ -50,7 +54,11 @@ export default function ExperienceAndBadges({ theme = 'dark' }) {
                   <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
                     <Award className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-subtle border border-theme text-secondary font-medium">
+                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-medium ${
+                    isLight
+                      ? 'bg-[#F3EFE6] border border-[#DDD5C9] text-secondary'
+                      : 'bg-surface-subtle border border-theme text-secondary'
+                  }`}>
                     {milestone.status}
                   </span>
                 </div>
@@ -70,11 +78,17 @@ export default function ExperienceAndBadges({ theme = 'dark' }) {
                 </p>
 
                 {/* Micro skills */}
-                <div className="mt-4 pt-3 border-t border-theme flex flex-wrap gap-1">
+                <div className={`mt-4 pt-3 border-t flex flex-wrap gap-1 ${
+                  isLight ? 'border-[#E6DFD5]' : 'border-theme'
+                }`}>
                   {milestone.skills.map((s) => (
                     <span
                       key={s}
-                      className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-surface-subtle text-secondary"
+                      className={`text-[9px] font-mono px-1.5 py-0.5 rounded ${
+                        isLight
+                          ? 'bg-[#F3EFE6] border border-[#DDD5C9] text-secondary'
+                          : 'bg-surface-subtle text-secondary'
+                      }`}
                     >
                       {s}
                     </span>
@@ -96,13 +110,19 @@ export default function ExperienceAndBadges({ theme = 'dark' }) {
             {COMMUNITIES.map((comm) => (
               <div
                 key={comm.name}
-                className="p-5 rounded-xl bg-card border border-theme hover:border-theme-bright transition-all shadow-theme-card"
+                className={`p-5 rounded-xl bg-card border shadow-theme-card transition-all ${
+                  isLight ? 'border-[#D8D0C5] hover:border-[#B8AEA0]' : 'border-theme hover:border-theme-bright'
+                }`}
               >
                 <div className="flex items-center justify-between mb-2">
                   <h4 className="text-sm font-bold font-sans text-primary">
                     {comm.name}
                   </h4>
-                  <span className="text-[10px] font-mono text-accent px-2 py-0.5 rounded bg-surface-subtle border border-theme font-medium">
+                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-medium ${
+                    isLight
+                      ? 'bg-[#F3EFE6] border border-[#DDD5C9] text-accent'
+                      : 'bg-surface-subtle border border-theme text-accent'
+                  }`}>
                     {comm.role}
                   </span>
                 </div>

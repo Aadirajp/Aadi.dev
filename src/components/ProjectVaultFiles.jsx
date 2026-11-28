@@ -24,7 +24,11 @@ function ProjectCard({ project, onInspect, theme = 'dark' }) {
       onMouseLeave={() => setIsHovered(false)}
       whileHover={{ y: -4 }}
       transition={{ duration: 0.2 }}
-      className="relative rounded-2xl bg-card border border-theme p-6 flex flex-col justify-between overflow-hidden group cursor-pointer shadow-theme-card hover:border-accent/50 transition-all duration-300"
+      className={`relative rounded-2xl bg-card border border-theme p-6 flex flex-col justify-between overflow-hidden group cursor-pointer shadow-theme-card transition-all duration-300 ${
+        isLight
+          ? 'hover:border-[#0E7490]'
+          : 'hover:border-cyan-500/40'
+      }`}
       onClick={() => onInspect(project)}
     >
       {/* Radial Cursor Spotlight Border Effect */}
@@ -33,7 +37,7 @@ function ProjectCard({ project, onInspect, theme = 'dark' }) {
           className="absolute inset-0 pointer-events-none transition-opacity duration-300"
           style={{
             background: isLight
-              ? `radial-gradient(400px circle at ${mousePos.x}px ${mousePos.y}px, rgba(14, 116, 144, 0.10), transparent 70%)`
+              ? `radial-gradient(400px circle at ${mousePos.x}px ${mousePos.y}px, rgba(14, 116, 144, 0.08), transparent 70%)`
               : `radial-gradient(400px circle at ${mousePos.x}px ${mousePos.y}px, rgba(6, 182, 212, 0.12), transparent 70%)`,
           }}
         />
@@ -41,26 +45,28 @@ function ProjectCard({ project, onInspect, theme = 'dark' }) {
 
       {/* Reticle corner accents */}
       <span
-        className={`absolute top-2 left-2 w-2 h-2 border-t border-l ${
-          isLight ? 'border-[#0E7490]/40' : 'border-cyan-400/30'
+        className={`absolute top-2 left-2 w-2 h-2 border-t border-l transition-colors duration-200 ${
+          isLight ? 'border-[#B8AEA0] group-hover:border-[#0E7490]' : 'border-cyan-400/40 group-hover:border-cyan-400'
         }`}
       />
       <span
-        className={`absolute top-2 right-2 w-2 h-2 border-t border-r ${
-          isLight ? 'border-[#0E7490]/40' : 'border-cyan-400/30'
+        className={`absolute top-2 right-2 w-2 h-2 border-t border-r transition-colors duration-200 ${
+          isLight ? 'border-[#B8AEA0] group-hover:border-[#0E7490]' : 'border-cyan-400/40 group-hover:border-cyan-400'
         }`}
       />
 
       {/* Top File Header */}
       <div>
-        <div className="flex items-center justify-between border-b border-theme pb-3 mb-4">
-          <div className="flex items-center gap-2">
+        <div className={`flex items-center justify-between pb-3 mb-4 gap-3 border-b ${
+          isLight ? 'border-[#E6DFD5]' : 'border-theme'
+        }`}>
+          <div className="flex items-center gap-2 shrink-0">
             <span className={`w-1.5 h-1.5 rounded-full ${isLight ? 'bg-[#0E7490]' : 'bg-cyan-400'}`} />
             <span className="text-xs font-mono font-bold tracking-wider text-accent">
               {project.id} // {project.code}
             </span>
           </div>
-          <span className="text-[10px] font-mono text-muted uppercase tracking-widest font-medium">
+          <span className="text-[10px] font-mono text-muted uppercase tracking-widest font-semibold text-right">
             {project.category}
           </span>
         </div>
@@ -87,7 +93,11 @@ function ProjectCard({ project, onInspect, theme = 'dark' }) {
           {project.stack.slice(0, 4).map((tech) => (
             <span
               key={tech}
-              className="px-2 py-0.5 rounded bg-card-subtle border border-theme text-[11px] font-mono text-secondary"
+              className={`px-2 py-0.5 rounded text-[11px] font-mono font-medium ${
+                isLight
+                  ? 'bg-[#F3EFE6] border border-[#DDD5C9] text-[#57534E]'
+                  : 'bg-card-subtle border border-theme text-secondary'
+              }`}
             >
               {tech}
             </span>
@@ -100,7 +110,9 @@ function ProjectCard({ project, onInspect, theme = 'dark' }) {
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center justify-between pt-3 border-t border-theme">
+        <div className={`flex items-center justify-between pt-3 border-t ${
+          isLight ? 'border-[#E6DFD5]' : 'border-theme'
+        }`}>
           <button
             type="button"
             onClick={(e) => {
@@ -122,7 +134,11 @@ function ProjectCard({ project, onInspect, theme = 'dark' }) {
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
                 title="Launch Live Prototype"
-                className="p-1.5 rounded-lg bg-card-subtle hover:bg-surface border border-theme text-secondary hover:text-accent transition-colors cursor-pointer"
+                className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
+                  isLight
+                    ? 'bg-[#F3EFE6] border-[#DDD5C9] text-secondary hover:text-accent hover:border-[#0E7490]'
+                    : 'bg-card-subtle border-theme text-secondary hover:text-accent'
+                }`}
               >
                 <ExternalLink className="w-4 h-4" />
               </a>
@@ -134,7 +150,11 @@ function ProjectCard({ project, onInspect, theme = 'dark' }) {
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
                 title="View GitHub Repository"
-                className="p-1.5 rounded-lg bg-card-subtle hover:bg-surface border border-theme text-secondary hover:text-primary transition-colors cursor-pointer"
+                className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
+                  isLight
+                    ? 'bg-[#F3EFE6] border-[#DDD5C9] text-secondary hover:text-primary hover:border-[#B8AEA0]'
+                    : 'bg-card-subtle border-theme text-secondary hover:text-primary'
+                }`}
               >
                 <Github className="w-4 h-4" />
               </a>

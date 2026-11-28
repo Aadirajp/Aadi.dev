@@ -26,10 +26,14 @@ export default function ProjectDossierModal({ project, isOpen, onClose, theme = 
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.94, opacity: 0, y: 20 }}
             transition={{ type: 'spring', stiffness: 280, damping: 26 }}
-            className="relative w-full max-w-2xl bg-card border border-theme rounded-2xl shadow-2xl overflow-hidden z-10"
+            className={`relative w-full max-w-2xl bg-card border rounded-2xl shadow-2xl overflow-hidden z-10 ${
+              isLight ? 'border-[#D8D0C5]' : 'border-theme'
+            }`}
           >
             {/* Header with Classification Badge */}
-            <div className="px-6 py-4 border-b border-theme flex items-center justify-between bg-surface-subtle">
+            <div className={`px-6 py-4 border-b flex items-center justify-between ${
+              isLight ? 'bg-[#F3EFE6] border-[#E6DFD5]' : 'bg-surface-subtle border-theme'
+            }`}>
               <div className="flex items-center gap-2">
                 <span className={`w-2 h-2 rounded-full animate-ping ${isLight ? 'bg-[#0E7490]' : 'bg-cyan-400'}`} />
                 <span className="text-xs font-mono font-bold tracking-widest text-accent uppercase">
@@ -62,7 +66,9 @@ export default function ProjectDossierModal({ project, isOpen, onClose, theme = 
               </div>
 
               {/* Description */}
-              <div className="p-4 rounded-xl bg-card-subtle border border-theme">
+              <div className={`p-4 rounded-xl border ${
+                isLight ? 'bg-[#F3EFE6] border-[#DDD5C9]' : 'bg-card-subtle border-theme'
+              }`}>
                 <h4 className="text-xs font-mono uppercase text-secondary mb-2 flex items-center gap-1.5 font-bold">
                   <Terminal className="w-3.5 h-3.5 text-accent" />
                   <span>MISSION SPECIFICATIONS & ARCHITECTURE</span>
@@ -100,7 +106,11 @@ export default function ProjectDossierModal({ project, isOpen, onClose, theme = 
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="px-2.5 py-1 rounded-md bg-surface-subtle border border-theme text-xs font-mono text-primary font-medium"
+                      className={`px-2.5 py-1 rounded-md text-xs font-mono font-medium ${
+                        isLight
+                          ? 'bg-[#F3EFE6] border border-[#DDD5C9] text-primary'
+                          : 'bg-surface-subtle border border-theme text-primary'
+                      }`}
                     >
                       {tech}
                     </span>
@@ -111,7 +121,9 @@ export default function ProjectDossierModal({ project, isOpen, onClose, theme = 
             </div>
 
             {/* Modal Actions Footer */}
-            <div className="px-6 py-4 bg-surface-subtle border-t border-theme flex flex-wrap items-center justify-between gap-3">
+            <div className={`px-6 py-4 border-t flex flex-wrap items-center justify-between gap-3 ${
+              isLight ? 'bg-[#F3EFE6] border-[#E6DFD5]' : 'bg-surface-subtle border-theme'
+            }`}>
               <span className="text-xs font-mono text-muted font-medium">
                 CLEARANCE LEVEL: PUBLIC
               </span>
@@ -138,7 +150,11 @@ export default function ProjectDossierModal({ project, isOpen, onClose, theme = 
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2 rounded-lg bg-card hover:bg-surface border border-theme text-primary font-mono font-medium text-xs tracking-wider transition-all flex items-center gap-1.5 cursor-pointer"
+                    className={`px-4 py-2 rounded-lg border text-primary font-mono font-medium text-xs tracking-wider transition-all flex items-center gap-1.5 cursor-pointer ${
+                      isLight
+                        ? 'bg-[#FFFDF9] hover:bg-[#F3EFE6] border-[#DDD5C9]'
+                        : 'bg-card hover:bg-surface border-theme'
+                    }`}
                   >
                     <Github className="w-3.5 h-3.5 text-secondary" />
                     <span>VIEW SOURCE</span>

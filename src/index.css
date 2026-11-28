@@ -27,6 +27,7 @@
     --dots-color: rgba(255, 255, 255, 0.06);
     --glass-bg: rgba(17, 18, 22, 0.88);
     --card-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8);
+    --card-shadow-hover: 0 25px 50px -12px rgba(0, 0, 0, 0.9);
     --scrollbar-track: #09090B;
     --scrollbar-thumb: #27272A;
     --scrollbar-thumb-hover: #3F3F46;
@@ -36,30 +37,31 @@
   html[data-theme="light"],
   html.light {
     color-scheme: light;
-    --bg-canvas: #FBF9F5;
-    --bg-card: #F4F0E8;
-    --bg-card-subtle: #ECE6DA;
-    --bg-surface: #F4F0E8;
-    --bg-surface-subtle: #EDE7DC;
-    --border-color: #E5DFD5;
-    --border-subtle: #EAE5DC;
-    --border-bright: #D8D0C5;
+    --bg-canvas: #F3EFE6;
+    --bg-card: #FFFDF9;
+    --bg-card-subtle: #F3EFE6;
+    --bg-surface: #FFFDF9;
+    --bg-surface-subtle: #F3EFE6;
+    --border-color: #D8D0C5;
+    --border-subtle: #E6DFD5;
+    --border-bright: #B8AEA0;
     --text-primary: #18181B;
     --text-secondary: #57534E;
     --text-muted: #78716C;
     --accent-color: #0E7490;
     --accent-hover: #155E75;
-    --accent-glow: rgba(14, 116, 144, 0.18);
+    --accent-glow: rgba(14, 116, 144, 0.15);
     --accent-text: #FFFFFF;
     --status-beacon: #059669;
     --grid-line: rgba(24, 24, 27, 0.05);
     --dots-color: rgba(24, 24, 27, 0.07);
-    --glass-bg: rgba(251, 249, 245, 0.92);
-    --card-shadow: 0 8px 30px rgba(24, 24, 27, 0.04);
-    --scrollbar-track: #FBF9F5;
+    --glass-bg: rgba(255, 253, 249, 0.94);
+    --card-shadow: 0 2px 6px rgba(24, 24, 27, 0.05);
+    --card-shadow-hover: 0 8px 20px rgba(24, 24, 27, 0.08);
+    --scrollbar-track: #F3EFE6;
     --scrollbar-thumb: #D8D0C5;
-    --scrollbar-thumb-hover: #A8A29E;
-    --reticle-color: #0E7490;
+    --scrollbar-thumb-hover: #B8AEA0;
+    --reticle-color: #B8AEA0;
   }
 
   html,
@@ -130,6 +132,10 @@
 
 .shadow-theme-card {
   box-shadow: var(--card-shadow) !important;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.shadow-theme-card:hover {
+  box-shadow: var(--card-shadow-hover) !important;
 }
 
 /* Machine blueprint & hex vault background patterns */
