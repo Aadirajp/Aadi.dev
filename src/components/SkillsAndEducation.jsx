@@ -23,7 +23,7 @@ export default function SkillsAndEducation() {
               </h2>
             </div>
             <div className="text-xs font-mono text-zinc-400">
-              CATEGORIZED ENGINEERING CAPABILITIES
+              LANGUAGES, TOOLS & CURRENT FOCUS AREAS
             </div>
           </div>
 
