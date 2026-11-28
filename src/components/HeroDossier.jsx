@@ -206,7 +206,7 @@ export default function HeroDossier({ onOpenProjects }) {
 
                 {/* Bottom Frame Monospace Signature */}
                 <div className="mt-3 px-1 flex items-center justify-between text-[10px] font-mono text-zinc-500">
-                  <span>BIO-SPEC // 1024x688</span>
+                  <span>BIO-SPEC // 768x1024</span>
                   <span className="text-zinc-400 font-medium">ADITYA PATIL</span>
                 </div>
 
